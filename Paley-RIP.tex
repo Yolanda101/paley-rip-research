@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\eP}{e_p}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\delta_*}
+\title{A logarithmic obstruction to the Paley restricted isometry conjecture\\[4pt]\large Interval discrepancy and bounds for structured supports}
+\author{Mathematical Conjectures Project $\cdot$ Problem 16}
+\date{Working paper, 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Paley equiangular tight frame at prime orders $p\equiv1\pmod4$, we prove that for every fixed $c>0$ and $0<\alpha\le1$, the restricted isometry constant at order $\lfloor cp/(\log p)^\alpha\rfloor$ tends to one along an infinite sequence of primes. A normalized indicator of consecutive columns witnesses the failure. The proof combines a discrete Fourier tail estimate with the theorem of Graham and Ringrose on least quadratic nonresidues. In the other direction, a mixed character sum estimate gives vanishing distortion uniformly on unions of a bounded number of intervals of length $p^{3/4-\varepsilon}$ and their projective images. We characterize the interval-only polylogarithmic problem in terms of short-interval character bias. The unrestricted conjecture with an unspecified exponent greater than one remains open.
+\end{abstract}
+
+\section{The frame and the target}
+Write $Q$ for the nonzero squares in $\F$, $\chi$ for the Legendre symbol with $\chi(0)=0$, and $\eP(t)=\exp(2\pi i t/p)$. Throughout, $p$ is prime, $p\equiv1\pmod4$, and $\log$ is natural. Index the columns by $\cP=\F\cup\{\infty\}$ and the rows by $\{0\}\cup Q$. In each finite column $j$, the entry in row zero is $1/\sqrt p$ and the entry in row $t\in Q$ is $\sqrt{2/p}\,\eP(tj)$. The column at $\infty$ is the unit vector in row zero. Call the resulting matrix $\Phi$. Write
+\[
+ d(S)=\|\Phi_S^*\Phi_S-I\|_{\op},\qquad \delta_K=\max_{S\subseteq\cP,\ |S|\le K}d(S),\qquad \dd=\sqrt 2-1.
+\]
+Conjecture 25 of Bandeira, Fickus, Mixon and Wong \cite{bfmw}, restated as Conjecture 4 by Satake \cite{satake}, asks whether constants $c,\alpha>0$ and $0<\delta<\dd$ exist such that $\delta_{\lfloor cp/(\log p)^\alpha\rfloor}\le\delta$ for every sufficiently large such prime. Bandeira, Mixon and Moreira \cite{bmm} and Satake \cite{satake21} obtained conditional results beyond square-root sparsity. Our upper bounds below impose a hypothesis on the geometry of the support. The lower bounds apply to the unrestricted constant.
+
+For finite coordinates let $Ux(t)=p^{-1/2}\sum_j x_j\eP(tj)$. The weights on its squared Fourier coefficients are $1$ at zero, $2$ on $Q$ and $0$ on nonsquares. Thus for $x_\infty=0$,
+\begin{equation}
+ \|\Phi x\|_2^2-\|x\|_2^2=\sum_{t\in\F}\chi(t)|Ux(t)|^2.\label{energy}
+\end{equation}
+The full Gram matrix is $I+p^{-1/2}C$ where $C_{ab}=\chi(a-b)$ on finite coordinates, $C_{a\infty}=C_{\infty a}=1$ and $C_{\infty\infty}=0$. This follows from the quadratic Gauss sum $\sum_t\chi(t)\eP(st)=\sqrt p\,\chi(s)$. The rows of $\Phi$ are orthogonal and have squared norm two, including row zero after adjoining the last column. Hence $\Phi^*\Phi-I$ has eigenvalues $\pm1$ and $\delta_K\le1$. The entrywise bound also gives $\delta_K\le (K-1)/\sqrt p$ by the maximum absolute row sum. Beyond square-root sparsity this latter estimate loses all cancellation.
+
+\section{A necessary lower bound on the logarithmic exponent}
+Let $|t|_p$ denote distance to zero on the discrete circle. The following estimate makes the dependence on the run length explicit.
+\begin{proposition}\label{packet}
+If $\chi$ has constant sign on $\{b-R,\ldots,b+R\}$ with $R\ge1$, then
+\begin{equation} \delta_K\ge d(\{0,\ldots,K-1\})\ge 1-\frac{p}{KR}\qquad (1\le K\le p).\label{run}\end{equation}
+If $n(p)$ is the least positive quadratic nonresidue, the unmodulated, real, unit indicator of the same $K$ columns has signed distortion at least
+\begin{equation}1-\frac Kp-\frac{p}{K(n(p)-1)}.\label{least}\end{equation}
+\end{proposition}
+\begin{proof}
+Use $x_j=K^{-1/2}\eP(-bj)$ on $0\le j<K$ and zero elsewhere. The normalized Fourier mass is $w_K(t-b)$, where
+\[
+ w_K(u)=\frac1{pK}\left|\sum_{j=0}^{K-1}\eP(uj)\right|^2,\qquad \sum_u w_K(u)=1,\quad w_K(0)=K/p.
+\]
+The geometric progression formula and $\sin(\pi |u|_p/p)\ge 2|u|_p/p$ give $w_K(u)\le p/(4K|u|_p^2)$ at $u\ne0$. Hence $\sum_{|u|_p>R}w_K(u)\le p/(2KR)$ since $\sum_{j>R}j^{-2}\le1/R$. After multiplying \eqref{energy} by the sign of the run, the loss on its complement is at most twice this mass. For $b=0$, $\chi(-1)=1$ gives $\chi(u)=1$ for $1\le |u|_p<n(p)$. The zero coefficient contributes an additional loss $K/p$. This proves both bounds.
+\end{proof}
+\begin{theorem}\label{obstruction}
+An infinite sequence of primes $p\equiv1\pmod4$ has the following property. For every fixed $c>0$ and $0<\alpha\le1$, taking $K=\lfloor cp/(\log p)^\alpha\rfloor$ gives $d(\{0,\ldots,K-1\})\to1$ and $\delta_K\to1$ on this sequence. Thus every admissible exponent in the full conjecture satisfies $\alpha>1$.
+\end{theorem}
+\begin{proof}
+Graham and Ringrose \cite{gr} provide a sequence with $n(p)\ge a\log p\,\log\log\log p$ for an absolute $a>0$. The congruence $p\equiv1\pmod4$ is explicit in the discussion following Theorem 2.3 of Alsulmi et al.\ \cite{leastclass}. Along this same sequence $K/p\to0$ and $K(n(p)-1)/p\to\infty$, including at $\alpha=1$. Apply \eqref{least} and the upper bound $\delta_K\le1$.
+\end{proof}
+The same proof applies whenever $K=o(p)$ and $K\log p\,\log\log\log p/p\to\infty$ on this sequence. Conversely, \eqref{run} implies that $\delta_K\le\delta<1$ bounds every constant-sign run in length by $2p/[K(1-\delta)]+2$. This includes the initial segment of residues ending at $n(p)-1$. The unrestricted conjecture would imply a polylogarithmic upper bound for $n(p)$ on all sufficiently large primes in this congruence class. A related use of a Dirichlet kernel and the least nonresidue for a Boolean half-interval appears in \cite{ledger}, in a different extremal problem.
+
+\paragraph{An exact finite witness.} For the real unit indicator on $K$ consecutive columns, the Gram matrix gives the signed distortion $N/(K\sqrt p)$ with integer
+\begin{equation} N=2\sum_{d=1}^{K-1}(K-d)\chi(d).\label{integer}\end{equation}
+At $p=87481$ and $K=7687=\lfloor p/\log p\rfloor$, $n(p)=29$ and $N=2006078$. The distortion is $0.88233613\ldots$ and exceeds $1/2$ by the integer test $4N^2>pK^2$. This tests one vector at one prime. The infinite-sequence assertion follows from Theorem~\ref{obstruction}.
+
+\section{What interval supports measure}
+Let $I_L=\{0,\ldots,L-1\}$ and set $d_L=d(I_L)$. Finite translates have the same Gram matrix. For $1\le H\le p$, put
+\[
+ B(H)=\max_b\frac1H\left|\sum_{h=0}^{H-1}\chi(b+h)\right|,\qquad
+ M(H)=\max_{b,v}\frac1H\left|\sum_{h=0}^{H-1}\chi(b+h)\eP(v(b+h))\right|.
+\]
+\begin{proposition}\label{sandwich}
+There is an absolute constant $A$ such that for $1\le L,H\le p$,
+\begin{equation} B(H)-\frac{Ap}{LH}\ \le\ d_L\ \le\ B(H)+\frac{2\pi(L-1)(H-1)}{p}.\label{two}\end{equation}
+\end{proposition}
+\begin{proof}
+For $x$ supported in $I_L$ and $P=Ux$, Parseval gives
+\[
+ \|P(\cdot+h)-P\|_2\le 2\pi h(L-1)\|x\|_2/p\quad(h\ge0).
+\]
+The $\ell^1$ norm of the corresponding difference of $|P|^2$ is at most $2\|x\|_2$ times this bound. Replace $\chi(t)$ by $H^{-1}\sum_{h<H}\chi(t+h)$ in \eqref{energy}, with $0\le h<H$. Changing variables and averaging the preceding difference bounds the error by $2\pi(L-1)(H-1)\|x\|_2^2/p$. The averaged multiplier has norm at most $B(H)$.
+
+For the reverse inequality take $m=\lfloor(L+1)/2\rfloor$. Convolve the indicator of $I_m$ with itself in the column variable. Its support has length $2m-1\le L$ and its squared norm is $E_m=(2m^3+m)/3$, the sum of squares of its triangular coefficients. Its normalized Fourier mass is
+\[
+ \nu(t)=\frac{|\sum_{j<m,\ j\ge0}\eP(tj)|^4}{p E_m},\qquad \sum_t\nu(t)=1,\qquad \sum_t |t|_p\nu(t)\ll p/L.
+\]
+For the moment bound use $|\sum_j\eP(tj)|\le\min(m,p/(2|t|_p))$ away from zero. Splitting at $p/m$, the first part of the fourth-power numerator, weighted by $|t|_p$, is $O(m^4(p/m)^2)$ and the tail is $O(p^4(p/m)^{-2})$. Divide by $pE_m$ and use $m\ge L/2$. Modulating the normalized column vector shows $|\sum_t\nu(t)\chi(b+t)|\le d_L$ for every $b$. Sum this over a cyclic interval $J$ of length $H$, keeping the signs until after summation. Translating $J$ by $t$ changes its indicator in at most $2|t|_p$ positions. Therefore $|\sum_{b\in J}\chi(b)|\le Hd_L+2\sum_t|t|_p\nu(t)$.
+\end{proof}
+\begin{corollary}\label{equiv}
+Fix $\alpha>0$ and $0<\rho<1$. The existence of $c>0$ with $\limsup_p d_{\lfloor cp/(\log p)^\alpha\rfloor}<\rho$ is equivalent to the existence of $a>0$ with $\limsup_p B(\lceil a(\log p)^\alpha\rceil)<\rho$.
+\end{corollary}
+\begin{proof}
+Starting with the first inequality, take $a$ large enough that the limiting error $A/(ca)$ is smaller than the gap to $\rho$. Starting with the second, take $c$ small enough that $2\pi ca$ is smaller than that gap. Equation~\eqref{two} applies in both directions. Rounding contributes $o(1)$.
+\end{proof}
+This isolates a necessary arithmetic statement at the conjectured scale. It also gives an exact equivalence, after adjusting constants, for the subproblem with a single interval of columns.
+
+\clearpage
+\section{Upper bounds on separated blocks and projective images}
+The centers of the following blocks may be arbitrarily far apart. Their interactions give the additive twists in $M(H)$.
+\begin{theorem}\label{blocks}
+If a finite support $S$ is contained in a union of $m$ translates of $I_L$, then for every $1\le H\le p$,
+\begin{equation}d(S)\le m\left(M(H)+2\pi(L-1)(H-1)/p\right).\label{blocksbound}\end{equation}
+Fix $0<\varepsilon<1/4$, put $r=\lceil2/\varepsilon\rceil$ and $\gamma=\varepsilon/(8r)$. If $L\le p^{3/4-\varepsilon}$, then $d(S)\ll_\varepsilon m p^{-\gamma}$. The same conclusions hold on any fractional linear image of such a support in $\cP$.
+\end{theorem}
+\begin{proof}
+Assign overlaps to one block each and write its translated coefficient vectors as $x_i$ supported in $I_L$, with centers $a_i$ and $P_i=Ux_i$. The Fourier transform is $\sum_i \eP(a_it)P_i(t)$. Each cross term in \eqref{energy} has multiplier $\chi(t)\eP((a_j-a_i)t)$ and envelope $\overline{P_i(t)}P_j(t)$. Its envelope has $\ell^1$ norm at most $\|x_i\|_2\|x_j\|_2$. By the translation estimate in Proposition~\ref{sandwich} and Cauchy--Schwarz, its shifted difference has $\ell^1$ norm at most $4\pi h(L-1)\|x_i\|_2\|x_j\|_2/p$. Averaging the multiplier over $h$ as before bounds the cross term by the parenthesis in \eqref{blocksbound} times $\|x_i\|_2\|x_j\|_2$. Sum and use $(\sum_i\|x_i\|_2)^2\le m\|x\|_2^2$.
+
+Theorem 1.2 of Heath-Brown and Pierce \cite{hbp}, with polynomial degree at most one, gives for $H<p^{1/2+1/(4r)}$
+\[
+ M(H)\ll_r H^{-1/r}p^{(r+2)/(4r^2)}(\log p)^2.
+\]
+The estimate is uniform in the interval start and linear coefficient. Take $H=\lfloor p^{1/4+\varepsilon/2}\rfloor$. The exponent of $p$ before the logarithms is $1/(2r^2)-\varepsilon/(2r)\le-\varepsilon/(4r)$. The logarithms are absorbed by $p^{\varepsilon/(8r)}$ and $LH/p\le p^{-\varepsilon/2}$. This proves the decay, including for a growing number of blocks if $m=o(p^\gamma)$.
+
+For the final assertion represent $z\in\F$ by $v_z=(z,1)^T$ and $\infty$ by $v_\infty=(1,0)^T$. Then $C_{zw}=\chi(\det[v_z,v_w])$ for every pair, including poles because $\chi(-1)=1$. For an invertible $2\times2$ matrix $g$ write $gv_z=s_zv_{gz}$ with $s_z\ne0$. Taking determinants gives
+\[
+ C_{gz,gw}=\chi(\det g)\,\chi(s_z)\chi(s_w)C_{zw}.
+\]
+Ordering rows and columns by the map $z\mapsto gz$ gives an orthogonal diagonal sign conjugation and one common sign. The centered Gram norm is consequently unchanged.
+\end{proof}
+In particular every subset of one arithmetic progression, or of its reciprocal image, enjoys vanishing distortion when its containing progression has length $O(p^{3/4-\varepsilon})$ (constant multiples only affect the implicit bound). For fixed $m$ and $0<\varepsilon<1/4$ this allows supports of size strictly beyond $\sqrt p$. The covering condition is essential to this proof. With arbitrary positions, the bound may need $m$ as large as $K$, and the power saving above does not offset that loss. Moreover $p/(\log p)^\alpha$ eventually exceeds $p^{3/4-\varepsilon}$ for every fixed $\alpha$. Theorems~\ref{obstruction} and~\ref{blocks} therefore leave the unrestricted conjecture for $\alpha>1$ unresolved.
+
+\clearpage
+\section*{Verification of the finite examples}
+For each prime in the table, $K=\lfloor p/\log p\rfloor$ and the input is the normalized real indicator of $I_K$. The integer in the fourth column is the numerator in \eqref{integer}. It counts the signed contribution of all ordered pairs of distinct columns, with a difference $d$ occurring $K-d$ times in either direction.
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+$p$ & $K$ & $n(p)$ & $N$ & $N/(K\sqrt p)$\\ \hline
+97 & 21 & 5 & 144 & 0.696237370\\
+241 & 43 & 7 & 498 & 0.746023256\\
+1009 & 145 & 11 & 3608 & 0.783344762\\
+2689 & 340 & 13 & 14468 & 0.820605044\\
+87481 & 7687 & 29 & 2006078 & 0.882336133\\ \hline
+\end{tabular}
+\end{center}
+The certificate in each row is the pair of integer inequalities $N>0$ and $4N^2>pK^2$. The final column reports the distortion of this particular vector and gives a lower bound on $\delta_K$. The verification program computes every symbol both by enumerating squares and by modular exponentiation. It separately checks the augmented Gram formula, projective sign changes, the triangular normalization and the Fourier packet tail at five small primes. The arithmetic theorems used for the asymptotics are identified in the bibliography.
+
+\begin{thebibliography}{9}\small
+\bibitem{bfmw} A. S. Bandeira, M. Fickus, D. G. Mixon and P. Wong. The road to deterministic matrices with the restricted isometry property. \emph{J. Fourier Anal. Appl.} 19 (2013), 1123--1149. \href{https://arxiv.org/abs/1202.1234}{arXiv:1202.1234}.
+\bibitem{bmm} A. S. Bandeira, D. G. Mixon and J. Moreira. A conditional construction of restricted isometries. \href{https://arxiv.org/abs/1410.6457}{arXiv:1410.6457}.
+\bibitem{satake21} S. Satake. On the restricted isometry property of the Paley matrix. \emph{Linear Algebra Appl.} 631 (2021), 35--47. \href{https://doi.org/10.1016/j.laa.2021.08.018}{doi:10.1016/j.laa.2021.08.018}.
+\bibitem{satake} S. Satake. On the Paley RIP and Paley graph extractor. \href{https://arxiv.org/abs/2405.08608}{arXiv:2405.08608}, Conjecture 4.
+\bibitem{gr} S. W. Graham and C. J. Ringrose. Lower bounds for least quadratic nonresidues. In \emph{Analytic Number Theory}, Progress in Mathematics 85 (1990), 269--309.
+\bibitem{leastclass} B. Alsulmi, T. Cochrane, M. J. Mossinghoff, V. Pigno, C. Pinner, C. J. Richardson and I. Thompson. A generalization of the Goresky--Klapper conjecture, Part I. \emph{SIAM J. Discrete Math.} 32 (2018), discussion following Theorem 2.3. \href{https://doi.org/10.1137/18M1186381}{doi:10.1137/18M1186381}.
+\bibitem{hbp} D. R. Heath-Brown and L. B. Pierce. Burgess bounds for short mixed character sums. \emph{J. Lond. Math. Soc.} 91 (2015), 693--708. \href{https://doi.org/10.1112/jlms/jdv009}{doi:10.1112/jlms/jdv009}.
+\bibitem{ledger} Robby955. Research ledger for MathOverflow problem 413935, section 24, a related Fourier concentration argument for Boolean half-intervals. \href{https://github.com/Robby955/mo-413935-research/blob/main/RESEARCH_LEDGER.md}{Public research notes}.
+\end{thebibliography}
+\end{document}
