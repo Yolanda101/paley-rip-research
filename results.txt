@@ -1,0 +1,7 @@
+p     K     n(p)  numerator   signed distortion
+   97    21     5        144   0.696237370
+  241    43     7        498   0.746023256
+ 1009   145    11       3608   0.783344762
+ 2689   340    13      14468   0.820605044
+87481  7687    29    2006078   0.882336133
+Passed all integer certificates, projective symmetries and finite Fourier checks.
